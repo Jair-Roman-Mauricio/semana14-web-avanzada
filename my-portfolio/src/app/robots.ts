@@ -1,20 +1,23 @@
 import { MetadataRoute } from 'next';
-import { personalInfo } from '@/lib/data';
+import { getSiteUrl } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = getSiteUrl();
+
   return {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/about', '/projects', '/contact'],
         disallow: ['/api/', '/admin/', '/_next/'],
       },
       {
         userAgent: 'Googlebot',
-        allow: '/',
+        allow: ['/', '/about', '/projects', '/contact'],
         disallow: ['/api/', '/admin/'],
       },
     ],
-    sitemap: `${personalInfo.siteUrl}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl.replace(/^https?:\/\//, ''),
   };
 }

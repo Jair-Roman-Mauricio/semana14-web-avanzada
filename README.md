@@ -53,6 +53,7 @@ my-portfolio/
 │   │   ├── layout.tsx
 │   │   ├── page.tsx
 │   │   ├── about/page.tsx
+│   │   ├── contact/page.tsx
 │   │   ├── projects/
 │   │   ├── sitemap.ts
 │   │   └── robots.ts
@@ -91,6 +92,61 @@ my-portfolio/
 ### Parte 6 — Verificación de SEO
 - Inspección de etiquetas `<meta>` y Open Graph en DevTools
 - Auditoría Lighthouse Desktop y Mobile (objetivo: score > 90)
+
+### Parte 7 — Contacto y despliegue
+- Página `/contact` con formulario e información de contacto
+- `sitemap.xml` y `robots.txt` actualizados con la ruta de contacto
+- Despliegue en [Vercel](https://vercel.com) con dominio personalizado
+
+## Despliegue en Vercel
+
+### 1. Conectar el repositorio
+
+1. Inicia sesión en [vercel.com](https://vercel.com) con tu cuenta de GitHub.
+2. **Add New → Project** e importa `Jair-Roman-Mauricio/semana14-web-avanzada`.
+3. En **Root Directory**, selecciona `my-portfolio`.
+4. Framework: **Next.js** (detectado automáticamente).
+5. En **Environment Variables**, agrega:
+   - `NEXT_PUBLIC_SITE_URL` = `https://tu-dominio.vercel.app` (o tu dominio personalizado).
+6. Haz clic en **Deploy**.
+
+### 2. Dominio gratuito de Vercel
+
+Tras el despliegue, Vercel asigna una URL gratuita:
+
+```
+https://<nombre-proyecto>.vercel.app
+```
+
+Copia esa URL y actualiza `NEXT_PUBLIC_SITE_URL` en **Settings → Environment Variables**, luego redeploy.
+
+### 3. Dominio personalizado (Freenom u otro proveedor)
+
+> **Nota:** [Freenom](https://www.freenom.com) dejó de ofrecer dominios gratuitos de forma confiable. Alternativas: dominios `.vercel.app` (gratis), [eu.org](https://nic.eu.org), o dominios de bajo costo (`.xyz`, `.site`).
+
+Si obtienes un dominio gratuito o de pago:
+
+1. En Vercel: **Project → Settings → Domains → Add**.
+2. Ingresa tu dominio (ej. `tuportafolio.tk`).
+3. En el panel de tu proveedor de dominio, configura los DNS que Vercel indique:
+
+| Tipo | Nombre | Valor |
+|------|--------|-------|
+| `A` | `@` | `76.76.21.21` |
+| `CNAME` | `www` | `cname.vercel-dns.com` |
+
+4. Espera la propagación DNS (hasta 48 h).
+5. Actualiza `NEXT_PUBLIC_SITE_URL` con tu dominio y redeploy.
+
+Documentación: [Añadir dominio en Vercel](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
+
+### URL de producción
+
+**Sitio desplegado:** https://my-portfolio-beta-blue-86.vercel.app
+
+- `/contact` — Página de contacto
+- `/sitemap.xml` — Sitemap actualizado
+- `/robots.txt` — Robots actualizado
 
 ## Capturas de pantalla
 

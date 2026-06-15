@@ -3,9 +3,10 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { personalInfo } from '@/lib/data';
+import { getSiteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(personalInfo.siteUrl),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: `${personalInfo.name} - ${personalInfo.title}`,
     template: `%s | ${personalInfo.name}`,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_ES',
-    url: personalInfo.siteUrl,
+    url: getSiteUrl(),
     title: `${personalInfo.name} - ${personalInfo.title}`,
     description: personalInfo.description,
     images: [
@@ -63,15 +64,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/images/avatar.jpg"
-          type="image/jpeg"
-          fetchPriority="high"
-        />
-      </head>
       <body className="flex flex-col min-h-screen">
         <Header />
         <main className="grow bg-gray-50">{children}</main>

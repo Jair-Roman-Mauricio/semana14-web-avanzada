@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { personalInfo } from '@/lib/data';
 
 export default function Footer() {
@@ -28,6 +29,12 @@ export default function Footer() {
             >
               LinkedIn
             </a>
+            <Link
+              href="/contact"
+              className="text-gray-400 hover:text-white transition"
+            >
+              Contacto
+            </Link>
             <a
               href={`mailto:${personalInfo.email}`}
               aria-label="Email"

@@ -1,0 +1,17 @@
+.DS_Store
+
+# Next.js
+my-portfolio/node_modules
+my-portfolio/.next
+my-portfolio/out
+my-portfolio/build
+my-portfolio/.vercel
+my-portfolio/*.tsbuildinfo
+my-portfolio/next-env.d.ts
+
+# Logs
+my-portfolio/.pnpm-debug.log*
+my-portfolio/npm-debug.log*
+
+# Env
+my-portfolio/.env*
